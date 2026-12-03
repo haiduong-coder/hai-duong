@@ -5,7 +5,7 @@ engagement: fx-hedging
 capability: fx-hedging
 scenario: "26 - chip-design-ip"
 date: 2026-12-02
-status: status: "Technical reconciliation and AI-assisted arithmetic verification complete"
+status: "Technical reconciliation and AI-assisted arithmetic verification complete"
 llm_used: "ChatGPT / Codex; separate cold-context agent for independent execution"
 ---
 
@@ -51,8 +51,6 @@ No numerical discrepancy was found between the independent run and revised workb
 The original audit's claimed $14,210,235.00 MM result did not match the old workbook's $14,210,233.87. That $1.13 error was a prior document/reconciliation defect, not a discrepancy in this fresh run. Lab differences are limited to displayed rounding and the opposite subtraction direction for the parity gap.
 
 The instructor also asked to multiply the old displayed figures directly: `13,876,993.29 × 1.02401389 = 14,210,233.88039680`, or **$14,210,233.88**. That differs from the old claimed $14,210,235.00 by **$1.12**. The full-precision old workbook result was $14,210,233.87. The roughly one-cent difference between the rounded-input multiplication and the full-precision result comes from rounded intermediates; neither supports the old zero-variance claim. These old-input figures should not be substituted for the refreshed-data results below.
-
-## 3. Reproducible arithmetic and student hand verification
 
 ## 3. Arithmetic verification
 
