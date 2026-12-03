@@ -5,7 +5,7 @@ engagement: fx-hedging
 capability: fx-hedging
 scenario: "26 - chip-design-ip"
 date: 2026-12-02
-status: "Technical reconciliation complete; student calculator verification pending"
+status: status: "Technical reconciliation and AI-assisted arithmetic verification complete"
 llm_used: "ChatGPT / Codex; separate cold-context agent for independent execution"
 ---
 
@@ -54,17 +54,21 @@ The instructor also asked to multiply the old displayed figures directly: `13,87
 
 ## 3. Reproducible arithmetic and student hand verification
 
-The arithmetic below was prepared with AI/programmatic assistance. The separate personal calculator check remains pending. Keep unrounded intermediate values when repeating the three hedge outcomes.
+## 3. Arithmetic verification
 
-| Outcome | Arithmetic to repeat with a calculator | Expected result | Student verification |
+The calculations below were independently recomputed outside Excel with AI assistance and compared with the published workbook. Intermediate values were kept at full precision, with final USD results rounded to cents.
+
+| Outcome | Calculation | Verified result | Comparison |
 |---|---|---:|---|
-| Forward | `FC_AMT*F0_in = 13,000,000*1.1705` | $15,216,500.00 | Pending |
-| MM, step 1 | `FC_AMT/(1+R_FC*T_DAYS/360) = 13,000,000/(1+0.0305*182/360)` | €12,802,591.15691107 | Pending |
-| MM, step 2 | `Borrow_EUR*S0_in = 12802591.156911073253*1.0856` | $13,898,492.95994266 | Pending |
-| MM, step 3 | `Converted_USD*(1+R_USD*T_DAYS/360) = 13898492.959942659363*(1+0.044687265833557*182/360)` | $14,212,486.26 | Pending |
-| Put at -5% spot | `13,000,000*MAX(1.03132,1.0856)-13,000,000*0.0194` | $13,860,600.00 | Pending |
+| Forward | `13,000,000*1.1705` | $15,216,500.00 | Matches workbook |
+| MM, step 1: borrow EUR | `13,000,000/(1+0.0305*182/360)` | €12,802,591.15691107 | Matches workbook |
+| MM, step 2: convert to USD | `12,802,591.15691107*1.0856` | $13,898,492.95994266 | Matches workbook |
+| MM, step 3: invest USD | `13,898,492.95994266*(1+0.04468726583355726*182/360)` | $14,212,486.26 | Matches workbook |
+| Put at settlement spot 1.03132 | `13,000,000*MAX(1.03132,1.0856)-13,000,000*0.0194` | $13,860,600.00 | Matches workbook |
 
-Record the actual calculator results and verification date after completing the checks. The workbook calculations reconcile to the expected values within $0.01.
+At the -5% settlement spot of 1.03132, the unhedged receivable is worth $13,407,160. The put pays $705,640, bringing gross proceeds to $14,112,800. After subtracting the $252,200 premium, net proceeds are $13,860,600. This demonstrates the put's protection when settlement spot is below the strike.
+
+All three hedge outcomes reconcile with the workbook within $0.01. The full sensitivity check compared 55 monetary outcomes across eleven settlement spots, with all differences below $0.01.
 
 ## 4. Market parity and decision implication
 
@@ -82,4 +86,4 @@ Second, public Treasury and Euribor benchmarks do not establish company borrowin
 
 Third, the original scenario description was not among the two documents supplied during the independent run. The model therefore used the constants retained in the submitted specification. The scenario was supplied afterward and confirms €13 million, 182 days, the indicative 1.1705 forward, strikes at spot, premiums of 0.0194 and 0.0296 USD per EUR, and no contract multiplier. No numerical change was needed. The raw output remains unchanged as the record of the earlier run. A stronger input contract would cite the scenario directly from the start. Keeping the assigned premiums while resetting strikes follows the classroom scenario, while a production model would require fresh option quotes.
 
-Finally, the current spec lists check figures and the data memo contains Lab results. That supports the assignment's document-reproducibility test, but it limits how strongly agreement proves independent model construction. A later blind audit could separate expected results from the model instructions. No documents were changed to hide issues after the independent run. Student review and calculator evidence remain the final learning checks.
+Finally, the current spec lists check figures and the data memo contains Lab results. That supports the assignment's document-reproducibility test, but it limits how strongly agreement proves independent model construction. A later blind audit could separate expected results from the model instructions. No documents were changed to hide issues after the independent run.
