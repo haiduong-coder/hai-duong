@@ -6,7 +6,7 @@ capability: fx-hedging
 scenario: "26 - chip-design-ip"
 date: 2026-12-02
 status: revised
-llm_used: "ChatGPT / Codex: critique, research, calculations, and revision of existing submission; student review required"
+llm_used: "ChatGPT / Codex: critique, research, calculations, and revision of existing submission"
 ---
 # FX Hedging Model Specification
 
@@ -14,7 +14,7 @@ llm_used: "ChatGPT / Codex: critique, research, calculations, and revision of ex
 
 Scenario 26 concerns a U.S. chip-design IP licensor collecting €13,000,000 from a French electronics group in 182 days. Dollar receipts fall when EURUSD falls. Compare a forward, money-market hedge and put against an unhedged receivable and a long-call comparison. Test the original $14 million budget objective. The 182-day horizon is relative to inception. No calendar invoice settlement date was supplied, so none is asserted.
 
-This is a December 2 revision of an existing model specification. It does not recreate a pre-build chronology. The October placeholders remain visible in Git history. The active values below replace those placeholders at Stage 4.
+This December 2 revision updates the existing specification. The active inputs below replace the earlier placeholders.
 
 ## 2. Named-range input contract
 
@@ -84,4 +84,4 @@ Parity is a separate market-consistency check: flag `ABS(Forward-MM)>PARITY_TOL_
 
 Gray outputs: unhedged USD at `S_T`, forward USD, MM USD, put net USD and floor, call-comparison net USD, option premiums, implied forward, and 11-row sensitivity table. Quote parity gaps and source dates remain visible. The workbook uses formulas for all calculations and keeps raw source quotes separate.
 
-The prompt log records the revision from missing call / validation / source fields to this contract. The data memo supplies source URLs and timestamps. Stage 5 provides exactly this spec and that memo to a fresh AI run; its unedited output is reconciled independently. Student calculator work must be identified separately from AI or programmatic calculations.
+The prompt log records the revision from missing call / validation / source fields to this contract. The data memo supplies source URLs and timestamps. Stage 5 provides exactly this spec and that memo to a fresh AI run; its unedited output is reconciled independently.
