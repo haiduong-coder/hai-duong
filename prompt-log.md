@@ -71,9 +71,3 @@ Perform a cold independent FX hedge analysis. Read ONLY these two input document
 ## Scenario confirmation supplied after the independent run
 
 The student subsequently supplied the original Scenario 26 description. It confirms EUR 13,000,000, 182 days, the indicative 1.1705 forward, market spot, rate placeholders, strikes at spot, premiums of USD 0.0194 and 0.0296 per EUR, and no contract multiplier. These match the model. No numerical changes were needed. The raw independent response remains unchanged as the record of what was available during that run.
-
-## Feedback and submission process
-
-Read instructor PRs #1–#4 and the instructor email supplied by the student. The December 2 email confirms that the case is submitted through GitHub, with no Lamaku file upload, and that each stage is reread after new pushes while retaining the higher score.
-
-Publication is being completed through the website, with each saved file checked on main. Personal review/calculator confirmation and final repository-link checks remain open. No email, feedback-thread reply or quote-confirmation request has been sent by the assistant on the student's behalf.
