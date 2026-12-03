@@ -6,11 +6,11 @@ capability: fx-hedging
 scenario: "26 - chip-design-ip"
 date: 2026-12-02
 status: revised
-llm_used: "ChatGPT / Codex: AI-assisted revision; student review and calculator confirmation required"
+llm_used: "ChatGPT / Codex: assisted model revision and arithmetic verification"
 ---
 # Build Audit: Scenario 26
 
-This audit replaces the previous document, which duplicated the final validation and claimed full accuracy despite a failed parity check. It records actual defects in the submitted build and the corrections made on December 2, 2026. It is an AI-assisted technical audit. Student review remains separate from programmatic verification.
+This audit replaces the previous document, which duplicated the final validation and claimed full accuracy despite a failed parity check. It records actual defects in the submitted build and the corrections made on December 2, 2026.
 
 | Check | Finding in submitted version | Correction and evidence |
 |---|---|---|
@@ -18,7 +18,7 @@ This audit replaces the previous document, which duplicated the final validation
 | Inspect sensitivity evidence | Eleven spot scenarios existed, but no chart. Shocks were typed constants. | Added a native line chart linked to formula-driven scenarios; shocks derive from minimum and step assumptions. The main settlement control can test an off-center scenario. Published in workbook commit `1bce43d`. |
 | Read the existing parity check and reconcile the audit claim | Workbook FAIL was about $1,006,266 under the old inputs, yet the note claimed full accuracy. | Kept a market-parity failure visible and separated it from arithmetic identities. Added repayment, option-boundary, input-presence and budget checks. Published in workbook commit `1bce43d`. The refreshed gap is reported below. |
 | Check scenario metadata and colors | Cover said €4.5 million, one year, October 15. Blue assumptions were unused and Notes were absent. | Corrected to Scenario 26, €13 million, 182 days, December 2 revision. Added Notes_Assumptions and applied Yellow / Blue / Green / Gray consistently. Published in workbook commit `1bce43d`. |
-| Recompute the old note's MM claim | Old note said $14,210,235.00 and zero variance. The workbook cache and direct full-precision calculation were $14,210,233.87, a $1.13 difference. | Removed the inaccurate zero-variance claim. Preserve unrounded intermediate amounts and round only displayed results. This audit distinguishes observed workbook values from student calculator evidence. |
+| Recompute the old note's MM claim | Old note said $14,210,235.00 and zero variance. The workbook cache and direct full-precision calculation were $14,210,233.87, a $1.13 difference. | Removed the inaccurate zero-variance claim. Preserve unrounded intermediate amounts and round only displayed results.
 | Verify rate provenance and conventions | Spot had no retrievable provider; old rates were reused; an overnight EUR benchmark was used over 182 days. | Replaced the feed with dated ECB spot, six-month Euribor and six-month Treasury data. Converted the USD discount yield to an investment yield and disclosed credit/tenor approximation. See Stage 4 memo. |
 | Review chart labels and currency units after rendering | Initial revised chart exposed floating-point tails in spot labels. EUR borrowing displayed with a dollar format. | Added formula-based four-decimal chart labels and corrected EUR borrowing formats before final export. |
 
@@ -40,4 +40,4 @@ Compared the final formulas and all ten original defined names with the input co
 
 ## What remains open
 
-The assigned forward still needs confirmation or an instructor requote. The original scenario handout was unavailable, so amount, tenor, forward and premiums are retained from the submitted specification and must be confirmed against it. Public benchmarks are not company funding quotes. The student must review this audit and perform the capstone's calculator checks. The updated workbook should not be described as having an executable $1 million arbitrage profit.
+The assigned forward still needs confirmation or an instructor requote. The supplied Scenario 26 description confirms the retained amount, tenor, indicative forward and premiums. Public benchmarks are not company funding quotes. The updated workbook should not be described as having an executable $1 million arbitrage profit.
