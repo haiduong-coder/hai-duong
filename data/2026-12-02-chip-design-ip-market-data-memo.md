@@ -6,7 +6,7 @@ capability: fx-hedging
 scenario: "26 - chip-design-ip"
 date: 2026-12-02
 status: revised
-llm_used: "ChatGPT / Codex: critique, research, calculations, and revision of existing submission; student review required"
+llm_used: "ChatGPT / Codex: critique, research, calculations, and revision of existing submission"  
 ---
 # Market Data and Population Memo
 
@@ -34,7 +34,7 @@ llm_used: "ChatGPT / Codex: critique, research, calculations, and revision of ex
 2. [Federal Reserve H.15 via FRED, DTB6](https://fred.stlouisfed.org/series/DTB6): December 1, 2026, 4.37% annual bank-discount basis, updated December 2 at 3:16 p.m. CST. Six-month maturity approximates the 182-day USD investment. A Treasury discount yield is not directly an ACT/360 investment yield. With `t=182/360`, use `R_USD=0.0437/(1-0.0437*t)=0.044687265834` (4.46872658% annual simple). The conversion assumes a matched 182-day bill and must be replaced by exact instrument terms before execution.
 3. [Bank of Finland, Euribor daily table](https://www.suomenpankki.fi/en/statistics/interest-rates-and-exchange-rates/euribor-rates): December 1, 2026, six-month Euribor 3.050%, ACT/360. EMMI is the benchmark administrator. The public table is delayed by 24 hours. Six-month unsecured bank funding is a closer EUR borrowing proxy than overnight €STR. A corporate borrower would require its own spread and credit facility.
 
-The differing dates and credit bases limit strict parity inference. We use the latest observations verified in those sources as available during the session, not invented same-time quotes. The named rows for the original scenario amount, tenor, forward and premiums refer to the existing submitted spec. The original assignment sheet was not supplied, so those scenario constants still need student confirmation against that sheet. Strikes are modeling choices reset to spot under Stage 4 guidance.
+The differing dates and credit bases limit strict parity inference. These are dated benchmark observations rather than simultaneous executable quotes. The supplied Scenario 26 description confirms EUR 13,000,000, 182 days, the indicative 1.1705 forward, strikes at spot, premiums of 0.0194 and 0.0296 USD per EUR, and no contract multiplier. The model matches those instructions.
 
 ## What changed
 
@@ -55,7 +55,7 @@ Structural repairs were made before population: per-hedge calculation areas, mis
 | MM settlement proceeds | $14,212,486.26 |
 | Forward minus MM | $1,004,013.74 |
 
-The $0.01 parity tolerance is exceeded, so the market-consistency check remains FAIL. The quote was retained rather than overwritten. Possible causes include a stale case quote, mismatched tenor or quote direction, borrowing/deposit spreads, and non-simultaneous benchmark observations. These are hypotheses, not demonstrated explanations. The gap is too material to describe as a free cash gain. Request the instructor/bank to confirm or requote the 182-day EUR sale. No request has been sent during this session.
+The $0.01 parity tolerance is exceeded, so the market-consistency check remains FAIL. The quote was retained rather than overwritten. Possible causes include a stale case quote, mismatched tenor or quote direction, borrowing/deposit spreads, and non-simultaneous benchmark observations. These are hypotheses, not demonstrated explanations. The gap is too material to describe as a free cash gain. Request the instructor/bank to confirm or requote the 182-day EUR sale.
 
 ## Option and funding conventions
 
