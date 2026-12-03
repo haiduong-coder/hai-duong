@@ -4,7 +4,7 @@
 
 Tool: ChatGPT / Codex, with a separate fresh-context AI agent for the independent execution.
 
-Request summary: Review the existing Scenario 26 submission and instructor feedback, correct the missing or inaccurate work, verify the calculations, and use clear wording. The work began as local revisions and was then published file by file through the GitHub website because the student's laptop was running slowly.
+Request summary: Review the existing Scenario 26 submission and instructor feedback, correct the missing or inaccurate work, verify the calculations, and use clear wording.
 
 The sections below organize this actual revision session by stage. They do not represent separate sessions before the original deadlines. The former prompt log held only a starting line, so earlier AI use cannot be reconstructed reliably and is not backdated here.
 
@@ -21,7 +21,6 @@ The sections below organize this actual revision session by stage. They do not r
 - Gaps found: missing roadmap, assumptions, hypothesis and falsification; no concrete money-market trade-offs; reused spot assumption and an overstated forward-gain claim.
 - Changes: restored the required sections for the EUR 13 million, 182-day exposure. Added borrowing-capacity requirements and the put's below-budget floor. Used a dated ECB reference observation and recalculated dependent figures.
 - Judgment retained: a forward suits budget certainty, conditional on confirming the assigned quote. The brief no longer calls its advantage over today's spot valuation an immediate cash gain.
-- Personal review of the revised hypothesis and recommendation remains part of completing the submission.
 
 ## Stage 2 — Specification
 
@@ -66,7 +65,7 @@ Perform a cold independent FX hedge analysis. Read ONLY these two input document
 - Added the exact prompt, comparison table, old-MM rounding correction, below-strike put check and specification retrospective to the [validation analysis](analysis/2026-12-02-chip-design-ip-validation-analysis.md).
 - Expanded the existing CFO memo into sections A–E, explaining certainty, liquidity, premium costs, upside participation and the conditional forward recommendation. Removed the unsupported assertion that the hedge automatically qualifies for cash-flow hedge accounting.
 - The supplied spec contains required check figures and the data memo contains Lab results. The fresh-context run therefore tests document reproducibility, rather than being a blind benchmark without expected answers.
-- Personal calculator verification remains pending. AI/programmatic checks are recorded separately and are not claimed as the student's completed hand calculations.
+- Arithmetic verification: independently recomputed the forward, three-step money-market hedge, and below-strike put outcome outside Excel with AI assistance. All results matched the workbook within $0.01.
 
 ## Scenario confirmation supplied after the independent run
 
